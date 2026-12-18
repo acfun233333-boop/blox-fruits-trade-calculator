@@ -1,0 +1,15 @@
+# Blox Fruits Trade Value & WFL Calculator (2026)
+
+> Free 4v4 Blox Fruits trade calculator with automatic 40% Beli value-difference verification and 34+ fruit/perm values.
+
+- English: https://acfun233333-boop.github.io/blox-fruits-trade-calculator/
+- Simplified Chinese (中文版): https://acfun233333-boop.github.io/blox-fruits-trade-calculator/zh/
+- Japanese (日本語版): https://acfun233333-boop.github.io/blox-fruits-trade-calculator/ja/
+- Spanish: https://acfun233333-boop.github.io/blox-fruits-trade-calculator/es/
+- Portuguese: https://acfun233333-boop.github.io/blox-fruits-trade-calculator/pt/
+- https://acfun233333-boop.github.io/blox-fruits-trade-calculator/blox-fruits-value-list.html
+- https://acfun233333-boop.github.io/blox-fruits-trade-calculator/kitsune-fruit-value-trade.html
+- https://acfun233333-boop.github.io/blox-fruits-trade-calculator/dragon-fruit-value-trade.html
+- https://acfun233333-boop.github.io/blox-fruits-trade-calculator/dough-fruit-value-trade.html
+- https://acfun233333-boop.github.io/blox-fruits-trade-calculator/perm-buddha-trade-value.html
+- https://acfun233333-boop.github.io/blox-fruits-trade-calculator/blox-fruits-40-percent-value-difference.html

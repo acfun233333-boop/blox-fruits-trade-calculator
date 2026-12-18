@@ -1,0 +1,8 @@
+{
+  "name": "blox-fruits-trade-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "indexnow:submit": "node scripts/indexnow.js"
+  }
+}
