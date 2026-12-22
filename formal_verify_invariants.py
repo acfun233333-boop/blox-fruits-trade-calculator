@@ -587,8 +587,14 @@ def inv10_xss_safety_and_seo_structural_integrity(_oracle: dict[str, Any]) -> st
     for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function("):
         assert sink not in app_src, f"Unsafe sink '{sink}' found in app.js"
 
-    html_files = sorted(ROOT.rglob("*.html"))
-    assert len(html_files) == 11, f"Expected 11 HTML pages, got {len(html_files)}"
+    all_html = sorted(ROOT.rglob("*.html"))
+    legal_files = [p for p in all_html if p.name in ("privacy.html", "terms.html")]
+    html_files = [p for p in all_html if p.name not in ("privacy.html", "terms.html")]
+    assert len(legal_files) == 2, f"Expected 2 legal pages, got {len(legal_files)}"
+    for lp in legal_files:
+        ltxt = lp.read_text(encoding="utf-8")
+        assert re.search(r"<h1>[^<]+</h1>", ltxt) and 'rel="canonical"' in ltxt and "G-F8TZXJ3XPX" in ltxt, f"Invalid legal page {lp}"
+    assert len(html_files) == 11, f"Expected 11 tool/i18n HTML pages, got {len(html_files)}"
     for p in html_files:
         txt = p.read_text(encoding="utf-8")
         is_sub = p.parent != ROOT
