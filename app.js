@@ -377,6 +377,21 @@
       const el = e.target;
       if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) trackTool(el.id || el.name || el.tagName);
     }, { passive: true });
+    let errCount = 0;
+    const reportClientError = (kind, msg) => {
+      if (errCount >= 5) return;
+      errCount++;
+      sendEvt('client_error', { error_kind: kind, error_msg: String(msg || 'unknown').slice(0, 120) });
+    };
+    if (typeof win.addEventListener === 'function') {
+      win.addEventListener('error', (ev) => {
+        reportClientError('error', ev && (ev.message || (ev.error && ev.error.message)));
+      });
+      win.addEventListener('unhandledrejection', (ev) => {
+        const r = ev && ev.reason;
+        reportClientError('unhandledrejection', r && r.message ? r.message : r);
+      });
+    }
   }
 
   if (typeof document !== 'undefined') {
